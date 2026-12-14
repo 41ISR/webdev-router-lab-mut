@@ -1,11 +1,13 @@
+import { useSearchParams } from 'react-router-dom';
 import MovieCard from '../components/MovieCard.jsx';
 import { movies } from '../data/movies.js';
 
 export default function SearchPage() {
-  const query = '';
+  const [searchParams] = useSearchParams();
+  const query = (searchParams.get('q') || '').trim();
 
   const results = query
-    ? movies.filter((movie) =>
+    ? movies.filter(movie =>
         `${movie.title} ${movie.originalTitle}`
           .toLowerCase()
           .includes(query.toLowerCase())
@@ -25,7 +27,7 @@ export default function SearchPage() {
 
       <div className="movie-grid">
         {results.length > 0 ? (
-          results.map((movie) => (
+          results.map(movie => (
             <MovieCard key={movie.id} movie={movie} />
           ))
         ) : (
