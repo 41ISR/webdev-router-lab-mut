@@ -1,7 +1,9 @@
+import { useParams, useNavigate } from 'react-router-dom';
 import { getMovieById } from '../data/movies.js';
 
 export default function MoviePage() {
-  const id = 'inception';
+  const { id } = useParams();
+  const navigate = useNavigate();
   const movie = getMovieById(id);
 
   if (!movie) {
@@ -17,7 +19,9 @@ export default function MoviePage() {
         </div>
 
         <div className="detail-content">
-          <span className="eyebrow">{movie.genreLabel.toUpperCase()}</span>
+          <span className="eyebrow">
+            {(movie.genreLabel || movie.genre || '').toUpperCase()}
+          </span>
           <h1>{movie.title}</h1>
           <p className="original-title">{movie.originalTitle}</p>
 
@@ -34,7 +38,11 @@ export default function MoviePage() {
             <strong>{movie.director}</strong>
           </div>
 
-          <button className="secondary-btn" type="button">
+          <button
+            className="secondary-btn"
+            type="button"
+            onClick={() => navigate(-1)}
+          >
             ← Назад
           </button>
         </div>
